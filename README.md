@@ -23,9 +23,9 @@ from `/input/<id>/image.png` and writes a smaller, pixel-exact PNG to
    distinct byte pairs, and brute force — each row's five filters weighed by
    their real deflate cost with the 32 KiB already written as dictionary.
 3. **Deflate.** The winning filtered stream is compressed with several zlib
-   level-9 settings (strategies default / filtered / Huffman-only / fixed,
-   memLevel 8 and 9) and the smallest stream wins. Every candidate is weighed
-   with its PLTE/tRNS chunk overhead included.
+   level-9 settings (strategies default / filtered / Huffman-only / fixed /
+   run-length, memLevel 8 and 9) and the smallest stream wins. Every candidate
+   is weighed with its PLTE/tRNS chunk overhead included.
 
 Everything is deterministic: no clock, no randomness, no environment-driven
 variation — two runs write the same bytes.

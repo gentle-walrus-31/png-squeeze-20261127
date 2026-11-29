@@ -528,6 +528,8 @@ function screen(rgba, width, height) {
 }
 
 // zlib level-9 settings the winner's stream is tried with; the smallest wins.
+// Z_RLE added 29 Nov: flat images have long runs of equal filtered bytes and
+// the run-length strategy can beat the default there.
 const FINAL_SETTINGS = [
   { level: 9, memLevel: 8, strategy: constants.Z_DEFAULT_STRATEGY },
   { level: 9, memLevel: 9, strategy: constants.Z_DEFAULT_STRATEGY },
@@ -537,6 +539,8 @@ const FINAL_SETTINGS = [
   { level: 9, memLevel: 9, strategy: constants.Z_HUFFMAN_ONLY },
   { level: 9, memLevel: 8, strategy: constants.Z_FIXED },
   { level: 9, memLevel: 9, strategy: constants.Z_FIXED },
+  { level: 9, memLevel: 8, strategy: constants.Z_RLE },
+  { level: 9, memLevel: 9, strategy: constants.Z_RLE },
 ];
 
 function bestDeflate(data) {
